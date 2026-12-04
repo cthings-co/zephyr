@@ -1,0 +1,16 @@
+/*
+ * Copyright (c) 2026 CTHINGS.CO
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+
+#include "ctcc_mgm240p_common.dtsi"
+#include "ctcc_mgm240p_fc.dtsi"
+
+/ {
+	model = "CTHINGS.CO Connectivity Card MGM240P (M.2 Key-E FC)";
+};
+
+usart0_m2_fc: &usart0_fc {};

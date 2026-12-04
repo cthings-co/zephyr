@@ -3,14 +3,38 @@
 # Copyright (c) 2024 CTHINGS.CO
 # SPDX-License-Identifier: Apache-2.0
 
-if BOARD_CTCC_NRF52840
+if SOC_NRF52840_QIAA
 
 source "boards/common/usb/Kconfig.cdc_acm_serial.defconfig"
 
-endif # BOARD_CTCC_NRF52840
+endif # SOC_NRF52840_QIAA
+
+if BOARD_CTCC_NRF9151_NS || BOARD_CTCC_NRF9161_NS || \
+	BOARD_CTCC_NRF9161_M2_NS || BOARD_CTCC_NRF9161_MPCIE_NS
 
 config BOARD_CTCC
-	select USE_DT_CODE_PARTITION if BOARD_CTCC_NRF9161_NS
+	select USE_DT_CODE_PARTITION
 
 configdefault BUILD_WITH_TFM
-	default y if BOARD_CTCC_NRF9161_NS
+	default y
+
+endif
+
+if SOC_MGM240PA32VNN
+
+configdefault FPU
+	default y if SOC_GECKO_USE_RAIL
+
+configdefault MAIN_STACK_SIZE
+	default 3072 if BT && PM
+	default 2304 if BT
+
+# Keep SysTick for applications that do not need the low-power timer.
+configdefault SILABS_SLEEPTIMER_TIMER
+	default n if !PM
+
+# MCUboot's default RSA verifier calls the software SHA-256 implementation directly.
+configdefault SILABS_SISDK_PSA_CRYPTO
+	default n if MCUBOOT
+
+endif # SOC_MGM240PA32VNN

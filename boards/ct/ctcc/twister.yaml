@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 CTHINGS.CO
+# SPDX-License-Identifier: Apache-2.0
+
+type: mcu
+arch: arm
+vendor: ct
+toolchain:
+  - zephyr
+  - gnuarmemb
+variants:
+  ctcc/nrf52840: &nrf52840
+    ram: 256
+    flash: 468
+    supported:
+      - bluetooth
+      - gpio
+      - usbd
+      - watchdog
+      - counter
+  ctcc/nrf52840/m2: *nrf52840
+  ctcc/nrf52840/mpcie: *nrf52840
+  ctcc/nrf9151: &nrf91
+    ram: 88
+    flash: 448
+    supported:
+      - gpio
+      - watchdog
+      - counter
+  ctcc/nrf9151/ns: &nrf91_ns
+    ram: 128
+    flash: 192
+    supported:
+      - gpio
+      - watchdog
+  ctcc/nrf9161: *nrf91
+  ctcc/nrf9161/ns: *nrf91_ns
+  ctcc/nrf9161/m2: *nrf91
+  ctcc/nrf9161/m2/ns: *nrf91_ns
+  ctcc/nrf9161/mpcie: *nrf91
+  ctcc/nrf9161/mpcie/ns: *nrf91_ns
+  ctcc/mgm240pa32vnn:
+    twister: false
+  ctcc/mgm240pa32vnn/m2: &mgm240p
+    ram: 256
+    flash: 696
+    supported:
+      - bluetooth
+      - flash
+      - gpio
+      - uart
+  ctcc/mgm240pa32vnn/m2_fc: *mgm240p
+  ctcc/mgm240pa32vnn/mpcie: *mgm240p
+  ctcc/mgm240pa32vnn/mpcie_fc: *mgm240p

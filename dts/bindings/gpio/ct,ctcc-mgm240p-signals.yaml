@@ -1,0 +1,14 @@
+# Copyright (c) 2026 CTHINGS.CO
+# SPDX-License-Identifier: Apache-2.0
+
+description: Connector signals on a CTHINGS.CO MGM240P Connectivity Card
+
+compatible: "ct,ctcc-mgm240p-signals"
+
+include: ct,ctcc-signals.yaml
+
+properties:
+  coex1-gpios:
+    required: true
+  coex2-gpios:
+    required: true

@@ -4,6 +4,24 @@ board:
   vendor: ct
   socs:
     - name: nrf52840
+      variants:
+        - name: m2
+        - name: mpcie
     - name: nrf9161
       variants:
         - name: 'ns'
+        - name: m2
+          variants:
+            - name: 'ns'
+        - name: mpcie
+          variants:
+            - name: 'ns'
+    - name: nrf9151
+      variants:
+        - name: 'ns'
+    - name: mgm240pa32vnn
+      variants:
+        - name: m2
+        - name: m2_fc
+        - name: mpcie
+        - name: mpcie_fc

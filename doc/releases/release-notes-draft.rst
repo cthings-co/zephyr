@@ -353,6 +353,11 @@ Other notable changes
 
 * Boards
 
+  * The :zephyr:board:`CTCC <ctcc>` nRF52840 and nRF9161 cards have mPCIe and M.2 board targets.
+    Both connector types also have regular and flow-control MGM240P targets. All four support
+    Bluetooth LE. The flow-control variants can expose the controller to a host using the
+    :zephyr:code-sample:`bluetooth_hci_uart` sample.
+
   * :zephyr:board:`STM32L496G-DISCO <stm32l496g_disco>` supports the 1.54 inch 240x240 ST7789V TFT
     display, connected over the FMC parallel interface, and its capacitive touch panel. The display
     accepts RGB565 pixels only; other pixel formats are not supported on this interface yet.

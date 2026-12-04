@@ -1,0 +1,126 @@
+/*
+ * Copyright (c) 2026 CTHINGS.CO
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <silabs/xg24/mgm240pa32vnn.dtsi>
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include "ctcc_mgm240p-pinctrl.dtsi"
+
+/ {
+	compatible = "ct,ctcc-mgm240p", "ct,mgm240p", "silabs,efr32mg24";
+	model = "CTHINGS.CO Connectivity Card MGM240P";
+
+	chosen {
+		zephyr,bt-hci = &bt_hci_silabs;
+		zephyr,console = &usart0;
+		zephyr,flash = &flash0;
+		zephyr,sram = &sram0;
+		zephyr,shell-uart = &usart0;
+		zephyr,code-partition = &slot0_partition;
+	};
+
+	aliases {
+		led0 = &led0_node;
+		led1 = &led1_node;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		led0_node: led-0 {
+			gpios = <&gpioa 8 GPIO_ACTIVE_HIGH>;
+		};
+
+		led1_node: led-1 {
+			gpios = <&gpioa 7 GPIO_ACTIVE_HIGH>;
+		};
+	};
+
+	ctcc_signals: mgm240p_signals: mgm240p-signals {
+		compatible = "ct,ctcc-mgm240p-signals", "ct,mgm240p-signals", "ct,ctcc-signals";
+
+		w-disable-gpios = <&gpiod 0 GPIO_ACTIVE_LOW>;
+		coex1-gpios = <&gpiod 2 GPIO_ACTIVE_HIGH>;
+		coex2-gpios = <&gpiod 1 GPIO_ACTIVE_HIGH>;
+	};
+};
+
+&se {
+	status = "okay";
+};
+
+&sysrtc0 {
+	status = "okay";
+};
+
+&bt_hci_silabs {
+	status = "okay";
+};
+
+&usart0 {
+	current-speed = <115200>;
+	pinctrl-0 = <&usart0_default>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&gpio {
+	status = "okay";
+};
+
+&gpioa {
+	status = "okay";
+};
+
+&gpiod {
+	status = "okay";
+};
+
+&cpu0 {
+	clock-frequency = <78000000>;
+};
+
+&hfrcodpll {
+	clock-frequency = <78000000>;
+	clocks = <&hfxo>;
+	dpll-autorecover;
+	dpll-edge = "fall";
+	dpll-lock = "phase";
+	dpll-m = <1919>;
+	dpll-n = <3839>;
+};
+
+/* MCUboot swap using offset needs an extra erase page in the secondary slot. */
+&flash0 {
+	partitions {
+		ranges;
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		boot_partition: partition@0 {
+			compatible = "zephyr,mapped-partition";
+			reg = <0x0 0x20000>;
+			label = "mcuboot";
+		};
+
+		slot0_partition: partition@20000 {
+			compatible = "zephyr,mapped-partition";
+			reg = <0x20000 0xae000>;
+			label = "image-0";
+		};
+
+		slot1_partition: partition@ce000 {
+			compatible = "zephyr,mapped-partition";
+			reg = <0xce000 0xb0000>;
+			label = "image-1";
+		};
+
+		storage_partition: partition@17e000 {
+			compatible = "zephyr,mapped-partition";
+			reg = <0x17e000 0x2000>;
+			label = "storage";
+		};
+	};
+};

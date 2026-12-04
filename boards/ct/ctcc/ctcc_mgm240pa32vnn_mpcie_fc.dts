@@ -1,0 +1,13 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 CTHINGS.CO
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+
+#include "ctcc_mgm240p_common.dtsi"
+#include "ctcc_mgm240p_fc.dtsi"
+
+/ {
+	model = "CTHINGS.CO Connectivity Card MGM240P (mPCIe FC)";
+};

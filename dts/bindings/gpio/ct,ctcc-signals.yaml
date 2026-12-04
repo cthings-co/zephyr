@@ -1,0 +1,26 @@
+# Copyright (c) 2026 CTHINGS.CO
+# SPDX-License-Identifier: Apache-2.0
+
+description: Connector signals on a CTHINGS.CO Connectivity Card
+
+compatible: "ct,ctcc-signals"
+
+include: base.yaml
+
+properties:
+  w-disable-gpios:
+    type: phandle-array
+    required: true
+    description: Active-low wireless disable input from the card connector.
+
+  coex1-gpios:
+    type: phandle-array
+    description: COEX1 coexistence signal on the card connector.
+
+  coex2-gpios:
+    type: phandle-array
+    description: COEX2 coexistence signal on the card connector.
+
+  coex3-gpios:
+    type: phandle-array
+    description: COEX3 coexistence signal on the card connector.

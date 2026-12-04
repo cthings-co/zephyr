@@ -1,0 +1,18 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 CTHINGS.CO
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/ {
+	ctcc_signals: connector-signals {
+		compatible = "ct,ctcc-signals";
+		w-disable-gpios = CTCC_W_DISABLE_GPIOS;
+	};
+
+	/* Existing Nordic applications enable this node and read its gpios property. */
+	ctcc_wdisable: wdisable {
+		compatible = "ct,ctcc-wdisable";
+		gpios = CTCC_W_DISABLE_GPIOS;
+		status = "disabled";
+	};
+};

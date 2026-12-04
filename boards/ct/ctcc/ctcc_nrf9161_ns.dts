@@ -6,12 +6,15 @@
 
 /dts-v1/;
 #include <arm/nordic/nrf9161_ns_laca.dtsi>
-#include "ctcc_nrf9161_common.dtsi"
+#include "ctcc_nrf91_common.dtsi"
 
 / {
+	compatible = "ct,ctcc-nrf9161";
+	model = "CTHINGS.CO Connectivity Card nRF9161";
+
 	chosen {
 		zephyr,flash = &flash0;
-		zephyr,sram = &sram0_ns;
+		zephyr,sram = &sram0_ns_app;
 		zephyr,code-partition = &slot0_ns_partition;
 	};
 };

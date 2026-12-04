@@ -1,0 +1,17 @@
+# Copyright (c) 2024 CTHINGS.CO
+# SPDX-License-Identifier: Apache-2.0
+
+description: Wireless disable input on a CTHINGS.CO Connectivity Card
+
+compatible: "ct,ctcc-wdisable"
+
+include: base.yaml
+
+properties:
+  status:
+    required: true
+
+  gpios:
+    type: phandle-array
+    required: true
+    description: Active-low wireless disable input from the card connector.

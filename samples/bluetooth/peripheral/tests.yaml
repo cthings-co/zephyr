@@ -23,6 +23,10 @@ tests:
     extra_args:
       - CONFIG_BUILD_ONLY_NO_BLOBS=y
     platform_allow:
+      - ctcc/mgm240pa32vnn/m2
+      - ctcc/mgm240pa32vnn/m2_fc
+      - ctcc/mgm240pa32vnn/mpcie
+      - ctcc/mgm240pa32vnn/mpcie_fc
       - esp32_devkitc/esp32/procpu
       - esp32s3_devkitc/esp32s3/procpu
       - esp8684_devkitm

@@ -55,6 +55,15 @@ Kernel
 Boards
 ******
 
+* On ``ctcc/nrf52840``, the secondary MCUboot slot now starts at ``0x87000``.
+  Both image slots are 468 KiB. Rebuild and provision the bootloader and application
+  together when adopting this layout. A bootloader using the previous layout expects
+  the secondary image at ``0x88000``.
+
+* On ``ctcc/nrf9161``, the ``led0`` and ``led1`` aliases have been corrected.
+  Applications that compensated for the previous ordering should remove that workaround.
+  The ``mcuboot-led0`` alias follows ``led0``.
+
 * RW610 and RW612 SoCs using the default ``clock_init()`` now apply SVC
   voltage settings on cold boot and PM3 recovery. Applications or board code
   that configure custom BUCK levels must account for the SVC configuration

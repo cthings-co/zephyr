@@ -1,0 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 CTHINGS.CO
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+&usart0 {
+	current-speed = <1000000>;
+	hw-flow-control;
+};
